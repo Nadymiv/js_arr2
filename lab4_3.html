@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Лабораторна 4 (Завдання 3)</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        padding: 20px;
+        background-color: #fdfdfd;
+      }
+      h2,
+      h3 {
+        color: #333;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 5px;
+      }
+      code {
+        background-color: #f4f4f4;
+        padding: 10px 15px;
+        border-radius: 4px;
+        font-size: 1.1em;
+        display: block; /* Робимо кожен вивід у своєму рядку */
+        margin-bottom: 15px;
+        /* Дозволяємо перенос довгих рядків */
+        word-wrap: break-word;
+        border: 1px solid #ddd;
+      }
+      p {
+        font-size: 1.1em;
+        margin-bottom: 10px;
+      }
+      b {
+        color: #0056b3; /* Синій для акценту */
+      }
+      /* Клас для виділення елементів, що відповідають умові суми */
+      .highlight {
+        color: red;
+        font-weight: bold;
+        background-color: #fff0f0;
+        padding: 2px 0;
+        border-radius: 3px;
+      }
+      /* Клас для виділення невід'ємних чисел */
+      .non-negative {
+        color: green;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Результати виконання скрипту (Завдання з масивами)</h2>
+
+    <script>
+      // --- 1. Налаштування та генерація масиву ---
+
+      const arraySize = 20; // Розмір масиву (не менше 15)
+      const F = 5; // Задане число F
+
+      // Функція для генерації випадкового цілого числа (від -10 до 10)
+      function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      // Створюємо масив за допомогою Array.from
+      const arr = Array.from({ length: arraySize }, () =>
+        getRandomInt(-10, 10)
+      );
+
+      // --- 2. Виведення вихідного масиву ---
+
+      document.write("<h3>Вихідний масив (" + arraySize + " елементів):</h3>");
+      // Використовуємо метод join() для виведення в рядок
+      document.write("<code>" + arr.join(" ") + "</code>");
+      document.write("<p>Задане число <b>F = " + F + "</b></p>");
+
+      // --- 3. Знаходження кількості невід'ємних чисел ---
+
+      document.write("<h3>1. Кількість невід'ємних чисел (>= 0)</h3>");
+
+      // Використовуємо метод filter() щоб відібрати їх, і .length, щоб порахувати
+      const nonNegativeCount = arr.filter((num) => num >= 0).length;
+
+      document.write(
+        "<p>Кількість невід'ємних чисел: <b>" + nonNegativeCount + "</b></p>"
+      );
+
+      // Наочне виділення невід'ємних чисел
+      let nonNegativeOutput = arr
+        .map((num) => {
+          return num >= 0
+            ? '<span class="non-negative">' + num + "</span>"
+            : num;
+        })
+        .join(" ");
+
+      document.write("<code>" + nonNegativeOutput + "</code>");
+
+      // --- 4. Визначення суми за критеріями ---
+
+      document.write(
+        "<h3>2. Сума чисел (індекс кратний 3 і значення != F)</h3>"
+      );
+
+      // Використовуємо ланцюжок методів: filter() + reduce()
+
+      const specificSum = arr
+        .filter((value, index) => {
+          // Умови фільтрації:
+          const isIndexMultipleOf3 = index % 3 === 0;
+          const isValueNotF = value !== F;
+          return isIndexMultipleOf3 && isValueNotF;
+        })
+        .reduce((sum, value) => sum + value, 0); // 0 - початкове значення суми
+
+      document.write(
+        "<p>Сума чисел (де індекс % 3 === 0, а значення != " +
+          F +
+          "): <b>" +
+          specificSum +
+          "</b></p>"
+      );
+
+      // Наочне виділення елементів, що увійшли в суму
+      let sumHighlightOutput = arr
+        .map((value, index) => {
+          const isIndexMultipleOf3 = index % 3 === 0;
+          const isValueNotF = value !== F;
+          // Виділяємо ті, що відповідають умові
+          if (isIndexMultipleOf3 && isValueNotF) {
+            return '<span class="highlight">' + value + "</span>";
+          } else {
+            return value;
+          }
+        })
+        .join(" ");
+
+      document.write("<code>" + sumHighlightOutput + "</code>");
+    </script>
+  </body>
+</html>

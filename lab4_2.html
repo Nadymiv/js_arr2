@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Лабораторна 4 (Пошук мінімального)</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        padding: 20px;
+        background-color: #fdfdfd;
+      }
+      h2,
+      h3 {
+        color: #333;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 5px;
+      }
+      code {
+        background-color: #f4f4f4;
+        padding: 10px 15px;
+        border-radius: 4px;
+        font-size: 1.1em;
+        display: block; /* Робимо кожен вивід у своєму рядку */
+        margin-bottom: 15px;
+        /* Дозволяємо перенос довгих рядків */
+        word-wrap: break-word;
+        border: 1px solid #ddd;
+      }
+      p {
+        font-size: 1.1em;
+        margin-bottom: 10px;
+      }
+      b {
+        color: #0056b3; /* Синій для акценту */
+      }
+      .highlight {
+        color: red;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Результати виконання скрипту (Пошук min та заміна)</h2>
+
+    <script>
+      // --- 1. Налаштування та генерація масиву ---
+
+      const arraySize = 15;
+      let arr = [];
+
+      // Заповнюємо масив (використовуємо індексацію)
+      for (let i = 0; i < arraySize; i++) {
+        // Генеруємо числа від 0 до 99
+        arr[i] = Math.floor(Math.random() * 100);
+      }
+
+      // --- 2. Виведення вихідного масиву (без .join()) ---
+
+      document.write("<h3>Вихідний масив (" + arraySize + " елементів):</h3>");
+      let outputString = "";
+      for (let i = 0; i < arr.length; i++) {
+        outputString += arr[i] + " ";
+      }
+      document.write("<code>" + outputString + "</code>");
+
+      // --- 3. Знаходження мінімального елемента (без Math.min()) ---
+
+      let minElement = arr[0]; // Припускаємо, що перший елемент - мінімальний
+      let minIndex = 0; // Індекс мінімального елемента
+
+      // Починаємо цикл з *другого* елемента (індекс 1)
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] < minElement) {
+          minElement = arr[i]; // Знайшли новий мінімум
+          minIndex = i; // Запам'ятали його індекс
+        }
+      }
+
+      document.write(
+        "<p>Знайдено мінімальний елемент: <b>" + minElement + "</b></p>"
+      );
+      document.write("<p>Його індекс у масиві: <b>" + minIndex + "</b></p>");
+
+      // --- 4. і 5. Присвоєння та заміна ---
+
+      document.write("<h3>Модифікований масив:</h3>");
+
+      // Примітка: ми робимо це в такому порядку,
+      // щоб коректно обробити випадок, коли minIndex === 0.
+
+      // 4. Присвоюємо значення мінімального першому елементу
+      arr[0] = minElement;
+
+      // 5. На місце, де був мінімальний, ставимо 9999
+      arr[minIndex] = 9999;
+
+      // --- Виведення модифікованого масиву (без .join()) ---
+      let modifiedOutputString = "";
+      for (let i = 0; i < arr.length; i++) {
+        // Виділимо червоним змінені елементи для наочності
+        if (i === 0) {
+          modifiedOutputString +=
+            '<span class="highlight">' + arr[i] + "</span> ";
+        } else if (i === minIndex) {
+          modifiedOutputString +=
+            '<span class="highlight">' + arr[i] + "</span> ";
+        } else {
+          modifiedOutputString += arr[i] + " ";
+        }
+      }
+
+      document.write("<code>" + modifiedOutputString + "</code>");
+      document.write(
+        "<p>Значення <b>" +
+          minElement +
+          "</b> присвоєно індексу 0. На індекс <b>" +
+          minIndex +
+          "</b> записано <b>9999</b>.</p>"
+      );
+    </script>
+  </body>
+</html>
